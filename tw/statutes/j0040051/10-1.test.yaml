@@ -1,0 +1,197 @@
+- name: current_year_election_limited_by_thirty_percent_cap
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 50000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 500000
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#investment_tax_credit_eligible: holds
+    tw:statutes/j0040051/10-1#three_year_credit_pool: 1500000
+    tw:statutes/j0040051/10-1#credit_before_annual_caps: 2500000
+    tw:statutes/j0040051/10-1#annual_credit_tax_cap: 1800000
+    tw:statutes/j0040051/10-1#credit_room_after_combined_cap: 2500000
+    tw:statutes/j0040051/10-1#investment_tax_credit: 1800000
+- name: three_year_election_uses_one_three_percent_pool
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 50000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: true
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 500000
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#investment_tax_credit_eligible: holds
+    tw:statutes/j0040051/10-1#credit_before_annual_caps: 1500000
+    tw:statutes/j0040051/10-1#investment_tax_credit: 1500000
+- name: expenditure_below_minimum
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 999999
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 0
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#investment_tax_credit_eligible: not_holds
+    tw:statutes/j0040051/10-1#investment_tax_credit: 0
+- name: expenditure_at_inclusive_minimum
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 1000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 0
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#investment_tax_credit_eligible: holds
+    tw:statutes/j0040051/10-1#investment_tax_credit: 50000
+- name: combined_credit_cap_leaves_limited_room
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 50000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 2900000
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#credit_room_after_combined_cap: 100000
+    tw:statutes/j0040051/10-1#investment_tax_credit: 100000
+- name: other_law_final_year_unlimited_credit_exception
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 50000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 2900000
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: true
+  output:
+    tw:statutes/j0040051/10-1#credit_room_after_combined_cap: 2500000
+    tw:statutes/j0040051/10-1#investment_tax_credit: 1800000
+- name: auto_zero_credit_before_annual_caps
+  period:
+    period_kind: tax_year
+    start: '2026-01-01'
+    end: '2026-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: false
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: false
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: false
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: false
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: false
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: false
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 0
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 0
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: false
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 2000000001
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+  output:
+    tw:statutes/j0040051/10-1#credit_before_annual_caps: 0
+# Hand-calculated firm (pilot M2), written by hand as a fixture; arithmetic in
+# docs/hand-calculated-firm.md. Firm A, calendar 2026, AI servers ordered
+# 2026-03-02 and delivered 2026-06-15, spend NT$50,000,000 after subsidies,
+# tax payable NT$6,000,000, other investment credits NT$500,000, 5% option.
+# 50,000,000 x 5% = 2,500,000; 30% cap 6,000,000 x 30% = 1,800,000;
+# 50% room 6,000,000 x 50% - 500,000 = 2,500,000; credit = min = 1,800,000.
+- name: hand_calculated_firm_ai_servers_2026
+  period:
+    period_kind: tax_year
+    start: '2026-01-01'
+    end: '2026-12-31'
+  input:
+    tw:statutes/j0040051/10-1#input.business_is_company_or_limited_partnership: true
+    tw:statutes/j0040051/10-1#input.no_serious_environmental_labor_or_food_safety_violation_in_past_three_years: true
+    tw:statutes/j0040051/10-1#input.investment_is_qualifying_and_for_own_use: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_ordered_within_statutory_window: true
+    tw:statutes/j0040051/10-1#input.investment_plan_approved_by_competent_authority: true
+    tw:statutes/j0040051/10-1#input.only_one_application_in_originating_tax_year: true
+    tw:statutes/j0040051/10-1#input.qualifying_investment_spend_in_originating_tax_year: 50000000
+    tw:statutes/j0040051/10-1#input.business_elects_three_year_credit: false
+    tw:statutes/j0040051/10-1#input.current_year_is_investment_tax_year: true
+    tw:statutes/j0040051/10-1#input.current_year_within_three_year_credit_period: true
+    tw:statutes/j0040051/10-1#input.three_year_credit_pool_used_in_prior_years: 0
+    tw:statutes/j0040051/10-1#input.profit_seeking_enterprise_income_tax_payable: 6000000
+    tw:statutes/j0040051/10-1#input.other_investment_credits_used_this_year: 500000
+    tw:statutes/j0040051/10-1#input.other_law_final_credit_year_with_unlimited_credit: false
+  output:
+    tw:statutes/j0040051/10-1#investment_tax_credit_eligible: holds
+    tw:statutes/j0040051/10-1#credit_before_annual_caps: 2500000
+    tw:statutes/j0040051/10-1#annual_credit_tax_cap: 1800000
+    tw:statutes/j0040051/10-1#credit_room_after_combined_cap: 2500000
+    tw:statutes/j0040051/10-1#investment_tax_credit: 1800000

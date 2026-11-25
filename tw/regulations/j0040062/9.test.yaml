@@ -1,0 +1,52 @@
+- name: spend_within_both_limits
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/9#input.delivery_year_gross_qualifying_spend: 50000000
+    tw:regulations/j0040062/9#input.delivery_year_government_subsidies: 0
+    tw:regulations/j0040062/9#input.delivery_year_spend_under_previous_article_paragraph_2: 0
+  output:
+    tw:regulations/j0040062/9#delivery_year_qualifying_spend: 50000000
+    tw:regulations/j0040062/9#delivery_year_spend_within_band: holds
+    tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: holds
+- name: subsidy_reduces_spend_below_minimum
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/9#input.delivery_year_gross_qualifying_spend: 1500000
+    tw:regulations/j0040062/9#input.delivery_year_government_subsidies: 600000
+    tw:regulations/j0040062/9#input.delivery_year_spend_under_previous_article_paragraph_2: 0
+  output:
+    tw:regulations/j0040062/9#delivery_year_qualifying_spend: 900000
+    tw:regulations/j0040062/9#delivery_year_spend_within_band: not_holds
+    tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: holds
+- name: maximum_total_spend_is_included
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/9#input.delivery_year_gross_qualifying_spend: 2000000000
+    tw:regulations/j0040062/9#input.delivery_year_government_subsidies: 0
+    tw:regulations/j0040062/9#input.delivery_year_spend_under_previous_article_paragraph_2: 1000000000
+  output:
+    tw:regulations/j0040062/9#delivery_year_qualifying_spend: 2000000000
+    tw:regulations/j0040062/9#delivery_year_spend_within_band: holds
+    tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: holds
+- name: transitional_spend_exceeds_its_limit
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/9#input.delivery_year_gross_qualifying_spend: 1500000000
+    tw:regulations/j0040062/9#input.delivery_year_government_subsidies: 0
+    tw:regulations/j0040062/9#input.delivery_year_spend_under_previous_article_paragraph_2: 1200000000
+  output:
+    tw:regulations/j0040062/9#delivery_year_qualifying_spend: 1500000000
+    tw:regulations/j0040062/9#delivery_year_spend_within_band: holds
+    tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: not_holds
