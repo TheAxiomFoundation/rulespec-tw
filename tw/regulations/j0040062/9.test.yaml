@@ -50,3 +50,22 @@
     tw:regulations/j0040062/9#delivery_year_qualifying_spend: 1500000000
     tw:regulations/j0040062/9#delivery_year_spend_within_band: holds
     tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: not_holds
+# Second hand-calculated firm (pilot M3), a hand-written fixture; arithmetic in
+# docs/hand-calculated-firm.md, "Firm B". Delivered in 2025: NT$800,000,000
+# ordered 2024-10-01 (Art. 8 para. 2, old rules) and NT$700,000,000 ordered
+# 2025-02-03, with a NT$100,000,000 government subsidy on the second batch.
+# Net spend 1,500,000,000 - 100,000,000 = 1,400,000,000 (band holds);
+# transitional part 800,000,000 <= 1,000,000,000 (limit holds).
+- name: hand_calculated_firm_b_delivery_year_2025
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/9#input.delivery_year_gross_qualifying_spend: 1500000000
+    tw:regulations/j0040062/9#input.delivery_year_government_subsidies: 100000000
+    tw:regulations/j0040062/9#input.delivery_year_spend_under_previous_article_paragraph_2: 800000000
+  output:
+    tw:regulations/j0040062/9#delivery_year_qualifying_spend: 1400000000
+    tw:regulations/j0040062/9#delivery_year_spend_within_band: holds
+    tw:regulations/j0040062/9#delivery_year_transitional_order_spend_within_limit: holds

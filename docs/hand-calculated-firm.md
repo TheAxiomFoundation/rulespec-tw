@@ -49,3 +49,48 @@ payable (NT$6,000,000) and no other credits in 2027 and 2028.
 The pool reading (3 percent of spend in total, spread over three years) follows
 the text "於支出金額百分之三限度內，自當年度起三年內抵減". It is **not** 3 percent
 in each of three years. See `docs/ENCODING-GAPS.md`, `three-percent-is-a-pool`.
+
+# Second hand-calculated firm: Firm B (pilot milestone M3)
+
+An independent second case. It uses the parts that Firm A does not use: an
+order placed before 2025, a government subsidy, the 3 percent three-year
+option and a binding 50 percent cap. Fixtures:
+`hand_calculated_firm_b_delivery_year_2025` in
+`tw/regulations/j0040062/9.test.yaml`, and
+`hand_calculated_firm_b_three_year_pool_2025` / `..._2026` in
+`tw/statutes/j0040051/10-1.test.yaml`.
+
+| Fact | Value | Rule |
+| --- | --- | --- |
+| Batch 1: smart machinery ordered 2024-10-01, delivered 2025-03-10 | NT$800,000,000 | reg. Art. 8 para. 2 (transitional order) |
+| Batch 2: AI servers ordered 2025-02-03, delivered 2025-09-20 | NT$700,000,000 | reg. Art. 8 para. 1 |
+| Government subsidy on batch 2 | NT$100,000,000 | reg. Art. 9 para. 4 |
+| Option chosen | 3 percent, three years | Art. 10-1 para. 1 item 2 |
+| Tax payable 2025 / 2026 / 2027 | NT$100,000,000 / 80,000,000 / 60,000,000 | reg. Art. 10 |
+| Other investment credits used 2025 / 2026 / 2027 | NT$25,000,000 / 0 / 10,000,000 | reg. Art. 11 |
+
+## Arithmetic
+
+1. Delivery year: both batches were delivered in 2025, so 2025 is the credit
+   year (reg. Art. 9 para. 5).
+2. Spend after subsidies: 800,000,000 + 700,000,000 - 100,000,000 =
+   **NT$1,400,000,000**. 1,000,000 <= 1,400,000,000 <= 2,000,000,000: in band.
+3. Transitional limit: the batch ordered up to 2024-12-31 is 800,000,000 <=
+   1,000,000,000: within the limit.
+4. Pool: 1,400,000,000 x 3% = **NT$42,000,000** for 2025-2027.
+5. 2025: 30% cap = 100,000,000 x 30% = 30,000,000. 50% room =
+   100,000,000 x 50% - 25,000,000 = 25,000,000. Credit = min(42,000,000,
+   30,000,000, 25,000,000) = **NT$25,000,000**. The 50% cap binds.
+6. 2026: pool left = 42,000,000 - 25,000,000 = 17,000,000. 30% cap =
+   24,000,000. 50% room = 40,000,000. Credit = **NT$17,000,000**. The pool is
+   now used up.
+7. 2027: pool left 0, so credit 0.
+8. Total over three years: **NT$42,000,000**.
+
+Comparison with the 5 percent option for the same firm: 1,400,000,000 x 5% =
+70,000,000, but only 2025 can use it: min(70,000,000, 30,000,000, 25,000,000)
+= 25,000,000, and 45,000,000 is lost. The 3 percent option gives
+NT$17,000,000 more.
+
+The engine returns the same numbers for every step it models (net spend,
+band, transitional limit, pool, 2025 and 2026 credit).
