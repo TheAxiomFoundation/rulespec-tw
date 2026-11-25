@@ -1,0 +1,7 @@
+# Pinned validation toolchain: the published Taiwan corpus release this
+# repository's encodings are validated against, and the digest of the
+# validation waiver set. Bump deliberately.
+[toolchain]
+axiom_corpus_release = "tw-rulespec-2026-11-25"
+axiom_corpus_release_content_sha256 = "60fcd04728dd3ff22db05d09cd7f32340597265107a216923dca8eafe86421d2"
+validation_waiver_set_sha256 = "b0aeef70c012c1dc14074449bc99529191d5a0784b77be033271a913f1a3c781"
