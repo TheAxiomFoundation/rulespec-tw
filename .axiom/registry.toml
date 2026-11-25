@@ -1,0 +1,4 @@
+# App-surface visibility for this repository's encodings.
+# Local pilot, not on GitHub yet: experimental until Max decides.
+[registry]
+app_visibility = "experimental"

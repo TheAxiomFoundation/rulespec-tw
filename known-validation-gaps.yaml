@@ -1,0 +1,4 @@
+# Exact combined validator + independently executed companion failures.
+# EMPTY DOES NOT MEAN "validate passed": no tw corpus release exists yet, so
+# the current validator cannot run here. See docs/ENCODING-GAPS.md.
+validate_failures: {}
