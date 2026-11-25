@@ -3,7 +3,7 @@
 One fictional firm, calculated by hand from the Chinese text of Statute for
 Industrial Innovation Art. 10-1 (`tw/statute/j0040051/10-1`) and regulation
 J0040062 Art. 8, 9 and 11 (`tw/regulation/j0040062/...`). The companion test
-`tw/statutes/j0040051/article-10-1.test.yaml` carries the same numbers as the
+`tw/statutes/j0040051/10-1.test.yaml` carries the same numbers as the
 case `hand_calculated_firm_ai_servers_2026`.
 
 ## The firm
