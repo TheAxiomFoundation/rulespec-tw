@@ -24,7 +24,7 @@ implementing regulation (pcode J0040062).
 
 ## Do Not
 
-- Do not create the GitHub repository or push without Pavel's explicit go-ahead.
+- Do not make the repository public or push to `main` without Pavel's explicit go-ahead.
 - Do not add `.axiom/toolchain.toml` until a signed `tw` corpus release exists.
 - Do not take a rule from KPMG, EY, Deloitte or other secondary summaries.
   They are comparison references only.

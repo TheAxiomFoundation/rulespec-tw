@@ -11,8 +11,8 @@ Taiwan (Republic of China) RuleSpec encodings — **bounded local pilot**.
 
 ## Status
 
-- Local repository only. It is not on GitHub: creating
-  `TheAxiomFoundation/rulespec-tw` needs Pavel's and Max's go-ahead.
+- Private GitHub repository (created 2026-11-25 on Pavel's go-ahead). Making it
+  public, like the other pilots, waits for Max's go-ahead on the new jurisdiction.
 - Source text: axiom-corpus draft PR #1015 (`tw/statute` and `tw/regulation`
   at version `2026-11-25-tw-industrial-innovation`). The scopes are not signed
   or released, so `.axiom/toolchain.toml` cannot exist yet and the current
