@@ -1,0 +1,10 @@
+# Immutable checkout identities: a mirror of the refs
+# .github/workflows/repository-checks.yml pins, including the shared
+# validate-rulespec workflow ref; change both together.
+# No axiom_compose_ref: axiom-compose stays disabled for this repository.
+[workflow_toolchain]
+axiom_encode_ref = "bb831f17c3ec4df7cb077e122b53b848a3576960"
+axiom_rules_engine_ref = "a4322e45a035ba9fd412d01bebe078aeaa46cd54"
+axiom_corpus_ref = "2d7853283dbf0b81329d3a4808751a9cf7229302"
+rulespec_us_ref = "d8a4c9cb560ed55c6db47ea36214249f67319461"
+shared_workflow_ref = "cf84de1a2ff3a317b07e7dff90f8b1f9b3a055fa"
