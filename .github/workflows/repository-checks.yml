@@ -1,0 +1,29 @@
+name: Repository Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@cf84de1a2ff3a317b07e7dff90f8b1f9b3a055fa
+    secrets: inherit
+    with:
+      # axiom-encode main at bb831f17c3ec4df7cb077e122b53b848a3576960, which contains
+      # axiom-encode#2356 (Chinese numeral and Minguo year grounding, merge fe0c59d2).
+      axiom-encode-ref: bb831f17c3ec4df7cb077e122b53b848a3576960
+      # Engine main at axiom-rules-engine#307 (TWD currency seed).
+      axiom-rules-engine-ref: a4322e45a035ba9fd412d01bebe078aeaa46cd54
+      # axiom-corpus main at #1016, the selector of release tw-rulespec-2026-11-25
+      # (pinned in .axiom/toolchain.toml); the scopes came in #1015.
+      axiom-corpus-ref: 2d7853283dbf0b81329d3a4808751a9cf7229302
+      rulespec-us-ref: d8a4c9cb560ed55c6db47ea36214249f67319461
+      validate-roots: auto
+      # The modules on this branch came from a local bootstrap encoder and carry
+      # no apply manifest signed with the production key, so this guard refuses
+      # them until a signed re-encode (axiom-encode's "Targeted signed RuleSpec
+      # re-encode", production-signing approval) replaces them. It stays on.
+      run-generated-guard: true
+      guard-programs-root: false
