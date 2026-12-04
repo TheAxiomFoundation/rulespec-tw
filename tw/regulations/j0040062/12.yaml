@@ -1,0 +1,99 @@
+format: rulespec/v1
+module:
+  summary: |-
+    申請適用本辦法投資抵減，應提出具一定效益之投資計畫，並經各中央目的事業主管機關專案核准。
+    逾期不得再登錄或以紙本向各中央目的事業主管機關申請。
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/12
+    source_sha256: 96914ad2d5ad85d061b166dd3fdded9a4be5739127c0c349aeb2bf012b776229
+  proof_validation:
+    required: true
+inputs:
+  - name: investment_plan_submitted
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: submitted_plan_has_certain_benefits
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: submitted_plan_project_approved_by_competent_central_authority
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: plan_uses_system_format
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: plan_registration_completed
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: plan_upload_successful
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: within_application_period_under_article_14
+    entity: Business
+    dtype: Boolean
+    period: Day
+rules:
+  - name: investment_plan_requirements_satisfied
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Day
+    source: tw/regulation/j0040062/12(1)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/12
+              excerpt: 申請適用本辦法投資抵減，應提出具一定效益之投資計畫，並經各中央目的事業主管機關專案核准。
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          investment_plan_submitted
+          and submitted_plan_has_certain_benefits
+          and submitted_plan_project_approved_by_competent_central_authority
+  - name: electronic_plan_submission_requirements_satisfied
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Day
+    source: tw/regulation/j0040062/12(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/12
+              excerpt: 前項投資計畫之提出，應依本系統格式，於第十四條規定之申請期間內完成登錄並上傳成功，逾期不得再登錄或以紙本向各中央目的事業主管機關申請。
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          plan_uses_system_format
+          and plan_registration_completed
+          and plan_upload_successful
+          and within_application_period_under_article_14
+  - name: late_registration_and_paper_application_prohibited
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Day
+    source: tw/regulation/j0040062/12(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/12
+              excerpt: 前項投資計畫之提出，應依本系統格式，於第十四條規定之申請期間內完成登錄並上傳成功，逾期不得再登錄或以紙本向各中央目的事業主管機關申請。
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          not within_application_period_under_article_14
