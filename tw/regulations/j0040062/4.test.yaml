@@ -1,0 +1,630 @@
+- name: governance_and_risk_assessment
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: security_purpose_required
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: false
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: security_application_required
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: false
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: specified_product_or_service_form_required
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: false
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: enumerated_function_required
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: asset_management
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: true
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: endpoint_protection
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: true
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: network_protection
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: true
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: data_encryption_and_protection
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : true
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: application_authentication_protection
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: true
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: endpoint_and_network_detection_response
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : true
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: user_behavior_analysis
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: true
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: threat_intelligence
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: true
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: incident_response
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: true
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: offsite_recovery
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : true
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: data_backup_recovery
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: false
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: true
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: personal_computer_nonexcluded_product
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: true
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: personal_computer_antivirus_excluded
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: true
+    tw:regulations/j0040062/4#input.is_antivirus_software: true
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: personal_computer_firewall_excluded
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: true
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: true
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: not_holds
+- name: antivirus_outside_personal_computer
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: true
+    tw:regulations/j0040062/4#input.is_firewall: false
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds
+- name: firewall_outside_personal_computer
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/4#input.protects_systems_or_information_and_assures_confidentiality_integrity_availability: true
+    tw:regulations/j0040062/4#input.used_for_endpoint_mobile_network_data_or_cloud_security: true
+    tw:regulations/j0040062/4#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/4#input.identify_rules_with_organization_based_governance_or_risk_assessment: true
+    tw:regulations/j0040062/4#input.identify_rules_with_goal_and_risk_based_asset_identification_and_management: false
+    tw:regulations/j0040062/4#input.protect_operations_with_endpoint_policy_enforcement: false
+    tw:regulations/j0040062/4#input.protect_operations_with_network_security_management: false
+    ? tw:regulations/j0040062/4#input.protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    : false
+    tw:regulations/j0040062/4#input.protect_operations_with_account_password_multifactor_authentication: false
+    ? tw:regulations/j0040062/4#input.detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    : false
+    tw:regulations/j0040062/4#input.detect_incidents_with_technology_based_daily_behavior_difference_analysis: false
+    tw:regulations/j0040062/4#input.detect_incidents_with_external_threat_intelligence_and_security_decisions: false
+    tw:regulations/j0040062/4#input.plans_and_implements_appropriate_actions_for_detected_security_incidents: false
+    ? tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    : false
+    tw:regulations/j0040062/4#input.restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup: false
+    tw:regulations/j0040062/4#input.installed_on_personal_computer: false
+    tw:regulations/j0040062/4#input.is_antivirus_software: false
+    tw:regulations/j0040062/4#input.is_firewall: true
+  output:
+    tw:regulations/j0040062/4#cybersecurity_product_or_service: holds

@@ -1,0 +1,209 @@
+format: rulespec/v1
+module:
+  summary: |-
+    本辦法所稱資通安全產品或服務，指為防止資通系統或資訊遭受未經授權之存取、使用、控制、洩漏、破壞、竄改、銷毀或其他侵害，確保其機密性、完整性及可用性，運用於終端與行動裝置防護、網路安全維護或資料與雲端安全維護，並具有下列功能之一之硬體、軟體、技術或技術服務：
+    前項規定之資通安全產品或服務，屬安裝於個人電腦之防毒軟體或防火牆者，不適用之。
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/4
+    source_sha256: a04fda6f2c79818633605f309807bacc4e3e64ccc09333a9bd123f492a5a81d8
+  proof_validation:
+    required: true
+# Coverage plan: ENCODE (1), (1)(1), (1)(1)(1), (1)(1)(2),
+# (1)(2), (1)(2)(1), (1)(2)(2), (1)(2)(3), (1)(2)(4),
+# (1)(3), (1)(3)(1), (1)(3)(2), (1)(3)(3), (1)(4),
+# (1)(5), (1)(5)(1), (1)(5)(2), and (2).
+# Each function fact below includes the shared requirements of its parent 款.
+inputs:
+  - name: protects_systems_or_information_and_assures_confidentiality_integrity_availability
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: used_for_endpoint_mobile_network_data_or_cloud_security
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: is_hardware_software_technology_or_technical_service
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: identify_rules_with_organization_based_governance_or_risk_assessment
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: identify_rules_with_goal_and_risk_based_asset_identification_and_management
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: protect_operations_with_endpoint_policy_enforcement
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: protect_operations_with_network_security_management
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: protect_operations_with_account_password_multifactor_authentication
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: detect_incidents_with_technology_based_daily_behavior_difference_analysis
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: detect_incidents_with_external_threat_intelligence_and_security_decisions
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: plans_and_implements_appropriate_actions_for_detected_security_incidents
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: installed_on_personal_computer
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: is_antivirus_software
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+  - name: is_firewall
+    entity: CybersecurityProductOrService
+    dtype: Boolean
+    period: Day
+rules:
+  - name: cybersecurity_product_or_service
+    kind: derived
+    entity: CybersecurityProductOrService
+    dtype: Judgment
+    period: Day
+    source: tw/regulation/j0040062/4(1), tw/regulation/j0040062/4(1)(1), tw/regulation/j0040062/4(1)(1)(1), tw/regulation/j0040062/4(1)(1)(2), tw/regulation/j0040062/4(1)(2), tw/regulation/j0040062/4(1)(2)(1), tw/regulation/j0040062/4(1)(2)(2), tw/regulation/j0040062/4(1)(2)(3), tw/regulation/j0040062/4(1)(2)(4), tw/regulation/j0040062/4(1)(3), tw/regulation/j0040062/4(1)(3)(1), tw/regulation/j0040062/4(1)(3)(2), tw/regulation/j0040062/4(1)(3)(3), tw/regulation/j0040062/4(1)(4), tw/regulation/j0040062/4(1)(5), tw/regulation/j0040062/4(1)(5)(1), tw/regulation/j0040062/4(1)(5)(2), tw/regulation/j0040062/4(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 本辦法所稱資通安全產品或服務，指為防止資通系統或資訊遭受未經授權之存取、使用、控制、洩漏、破壞、竄改、銷毀或其他侵害，確保其機密性、完整性及可用性，運用於終端與行動裝置防護、網路安全維護或資料與雲端安全維護，並具有下列功能之一之硬體、軟體、技術或技術服務：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 一、辨識（Identify）：建立資通安全管理規則以管理人員、端點裝置、網路設備、雲端資產、數位資料之網路安全風險，並符合下列功能之一：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （一）資通安全治理及風險評估：依據企業組織之目標及整體需求，建立、規劃資通安全治理政策或方案；或評估及擬定企業組織之資通安全風險對策。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （二）資產管理：依據企業組織之目標及風險策略，對人員、資料、設備或系統進行識別和管理。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 二、保護（Protect）：建立和實施適當之資通安全措施以確保重要服務、設備、企業營運的運行，並符合下列功能之一：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （一）端點裝置防護：透過軟體、硬體對企業設備裝置和使用者強制執行原則，藉此加強網路安全和存取管理。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （二）網路安全防護：透過網路設定、來源與端點驗證或效能及安全管理等，使企業可有效掌握整體網路安全管理。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （三）資料加密與保護：運用資料加密技術針對機敏或價值資料提供保護或去識別化，並符合法規遵循及管理需求。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （四）應用服務保護：為強化帳號密碼管理，使用各種智慧卡、憑證、動態密碼或生物特徵等多因子驗證技術，以強化身分驗證之安全防護。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 三、偵測（Detect）：制定並實施適當的作為以識別資通安全事件的發生，並符合下列功能之一：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （一）端點及網路偵測與回應：包括即時監控與收集端點及網路惡意行為資料，並具備自動回應機制，可偵測並調查主機和端點上之可疑活動。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （二）使用者行為分析：使用機器學習、人工智慧或巨量資料等技術來分析一般日常活動之差異，進而識別惡意行為。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （三）網路威脅情資運用：利用網路威脅情資，掌握目前外部威脅趨勢及作出正確的資安決策。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 四、回應（Respond）：對偵測到之資通安全事件，規劃並實施適當的行動，包括但不限於資通安全事件之後的數位證據保存、數位鑑識、數位資產監控追蹤。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 五、復原（Recover）：制定並實施適當的措施以修復因資通安全事件受損的功能和服務，並符合下列功能之一：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （一）異地備援：應變規劃應涵蓋營運衝擊分析、備援與復原策略、備援中心、復原計畫制定或應變計畫等軟硬體之技術考量。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: （二）資料備份：災難發生或設備故障時，保護資料避免遭受到破壞或將破壞的程度減緩至最小。
+          - path: versions[0].formula
+            kind: exception
+            source:
+              corpus_citation_path: tw/regulation/j0040062/4
+              excerpt: 前項規定之資通安全產品或服務，屬安裝於個人電腦之防毒軟體或防火牆者，不適用之。
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          protects_systems_or_information_and_assures_confidentiality_integrity_availability
+          and used_for_endpoint_mobile_network_data_or_cloud_security
+          and is_hardware_software_technology_or_technical_service
+          and (
+            identify_rules_with_organization_based_governance_or_risk_assessment
+            or identify_rules_with_goal_and_risk_based_asset_identification_and_management
+            or protect_operations_with_endpoint_policy_enforcement
+            or protect_operations_with_network_security_management
+            or protect_operations_with_compliant_sensitive_or_valuable_data_encryption_or_deidentification
+            or protect_operations_with_account_password_multifactor_authentication
+            or detect_incidents_with_realtime_endpoint_network_monitoring_collection_and_automatic_response
+            or detect_incidents_with_technology_based_daily_behavior_difference_analysis
+            or detect_incidents_with_external_threat_intelligence_and_security_decisions
+            or plans_and_implements_appropriate_actions_for_detected_security_incidents
+            or restores_incident_damaged_functions_and_services_with_offsite_contingency_technical_planning
+            or restores_incident_damaged_functions_and_services_with_disaster_or_failure_data_backup
+          )
+          and not (installed_on_personal_computer and (is_antivirus_software or is_firewall))
