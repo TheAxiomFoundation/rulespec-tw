@@ -1,0 +1,221 @@
+- name: machine_learning_path
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: holds
+- name: deep_learning_path
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: true
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: holds
+- name: language_model_at_minimum
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: true
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 1000000000
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: true
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: holds
+- name: natural_language_processing_path
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : true
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: holds
+- name: language_model_below_minimum
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: true
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 999999999
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: true
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: language_model_missing_required_training
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 1000000000
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: true
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: language_model_cannot_process_user_tasks
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: true
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 1000000000
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: no_listed_technology
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: false
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: outside_stated_product_forms
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: false
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: lacks_human_intelligence_functions
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: false
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: lacks_large_scale_data_capability
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: false
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: lacks_industry_applications
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: false
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: true
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
+- name: lacks_performance_optimization
+  period: 2025-12
+  input:
+    tw:regulations/j0040062/5#input.is_hardware_software_technology_or_technical_service: true
+    tw:regulations/j0040062/5#input.mimics_human_intelligence_in_cognition_learning_and_reasoning: true
+    tw:regulations/j0040062/5#input.can_use_varied_data_types_at_large_scale: true
+    tw:regulations/j0040062/5#input.forms_industry_applications_for_recognition_classification_or_generation: true
+    tw:regulations/j0040062/5#input.optimizes_business_operations_or_manufacturing_performance: false
+    tw:regulations/j0040062/5#input.uses_unsupervised_or_reinforcement_learning_algorithm: true
+    tw:regulations/j0040062/5#input.uses_cnn_dnn_or_rnn_algorithm: false
+    tw:regulations/j0040062/5#input.uses_language_model_trained_on_large_data_with_deep_learning: false
+    tw:regulations/j0040062/5#input.language_model_parameter_count: 0
+    tw:regulations/j0040062/5#input.language_model_can_process_user_specific_tasks: false
+    ? tw:regulations/j0040062/5#input.uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    : false
+  output:
+    tw:regulations/j0040062/5#artificial_intelligence_product_or_service: not_holds
