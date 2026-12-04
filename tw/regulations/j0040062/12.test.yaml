@@ -1,0 +1,133 @@
+- name: investment_plan_requirements_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.submitted_plan_has_certain_benefits: true
+    tw:regulations/j0040062/12#input.submitted_plan_project_approved_by_competent_central_authority: true
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_satisfied: holds
+- name: investment_plan_not_submitted
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: false
+    tw:regulations/j0040062/12#input.submitted_plan_has_certain_benefits: true
+    tw:regulations/j0040062/12#input.submitted_plan_project_approved_by_competent_central_authority: true
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_satisfied: not_holds
+- name: investment_plan_lacks_benefits
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.submitted_plan_has_certain_benefits: false
+    tw:regulations/j0040062/12#input.submitted_plan_project_approved_by_competent_central_authority: true
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_satisfied: not_holds
+- name: investment_plan_lacks_project_approval
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.submitted_plan_has_certain_benefits: true
+    tw:regulations/j0040062/12#input.submitted_plan_project_approved_by_competent_central_authority: false
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_satisfied: not_holds
+- name: electronic_submission_complete_and_timely
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.plan_registration_completed: true
+    tw:regulations/j0040062/12#input.plan_upload_successful: true
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: true
+  output:
+    tw:regulations/j0040062/12#electronic_plan_submission_requirements_satisfied: holds
+- name: incorrect_system_format
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.plan_uses_system_format: false
+    tw:regulations/j0040062/12#input.plan_registration_completed: true
+    tw:regulations/j0040062/12#input.plan_upload_successful: true
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: true
+  output:
+    tw:regulations/j0040062/12#electronic_plan_submission_requirements_satisfied: not_holds
+- name: registration_incomplete
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.plan_registration_completed: false
+    tw:regulations/j0040062/12#input.plan_upload_successful: true
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: true
+  output:
+    tw:regulations/j0040062/12#electronic_plan_submission_requirements_satisfied: not_holds
+- name: upload_unsuccessful
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.plan_registration_completed: true
+    tw:regulations/j0040062/12#input.plan_upload_successful: false
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: true
+  output:
+    tw:regulations/j0040062/12#electronic_plan_submission_requirements_satisfied: not_holds
+- name: electronic_submission_outside_application_period
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.plan_registration_completed: true
+    tw:regulations/j0040062/12#input.plan_upload_successful: true
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: false
+  output:
+    tw:regulations/j0040062/12#electronic_plan_submission_requirements_satisfied: not_holds
+- name: late_registration_and_paper_application_bar_applies
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: false
+  output:
+    tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited: holds
+- name: late_registration_and_paper_application_bar_not_triggered
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.within_application_period_under_article_14: true
+  output:
+    tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited: not_holds
