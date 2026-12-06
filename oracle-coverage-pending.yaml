@@ -1,0 +1,22 @@
+# Declared oracle-coverage debt: executable RuleSpec outputs awaiting
+# classification in axiom-oracles PolicyEngine mappings. The
+# oracle-coverage gate treats these as pending_classification (visible,
+# counted, accountable) instead of silently unmapped. Ratchets both
+# ways: a new unmapped output must be declared here or the gate fails;
+# an entry that is no longer unmapped must be removed.
+# Maintained by: axiom-encode oracle-coverage-pending sync.
+version: 1
+ceiling: 4
+entries:
+- legal_id: tw:regulations/j0040062/4#cybersecurity_product_or_service
+  source: bulk
+  since: '2026-12-06'
+- legal_id: tw:regulations/j0040062/5#artificial_intelligence_product_or_service
+  source: bulk
+  since: '2026-12-06'
+- legal_id: tw:regulations/j0040062/5#large_language_model_minimum_parameters
+  source: bulk
+  since: '2026-12-06'
+- legal_id: tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met
+  source: bulk
+  since: '2026-12-06'
