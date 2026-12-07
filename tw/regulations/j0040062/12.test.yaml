@@ -1,0 +1,208 @@
+- name: plan_requirements_met
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_met: holds
+- name: plan_not_submitted
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: false
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_met: not_holds
+- name: plan_lacks_required_benefit
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: false
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_met: not_holds
+- name: plan_lacks_special_approval
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: false
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_requirements_met: not_holds
+- name: successful_system_submission_within_period
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: holds
+- name: wrong_system_format
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: false
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: not_holds
+- name: registration_incomplete
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: false
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: not_holds
+- name: upload_unsuccessful
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: false
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: not_holds
+- name: before_application_period_opens
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: before_opening
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: not_holds
+- name: prohibition_before_opening
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: before_opening
+  output:
+    tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited: not_holds
+- name: prohibition_within_period
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: within_period
+  output:
+    tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited: not_holds
+- name: prohibition_after_deadline
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: after_deadline
+  output:
+    tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited: holds
+- name: submission_after_deadline
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/12#input.investment_plan_submitted: true
+    tw:regulations/j0040062/12#input.investment_plan_has_required_benefit: true
+    tw:regulations/j0040062/12#input.investment_plan_specially_approved_by_central_competent_authority: true
+    tw:regulations/j0040062/12#input.investment_plan_uses_system_format: true
+    tw:regulations/j0040062/12#input.investment_plan_registration_completed: true
+    tw:regulations/j0040062/12#input.investment_plan_upload_succeeded: true
+    tw:regulations/j0040062/12#input.application_period_position_under_article_14: after_deadline
+  output:
+    tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met: not_holds

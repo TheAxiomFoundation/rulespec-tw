@@ -6,8 +6,17 @@
 # an entry that is no longer unmapped must be removed.
 # Maintained by: axiom-encode oracle-coverage-pending sync.
 version: 1
-ceiling: 4
+ceiling: 7
 entries:
+- legal_id: tw:regulations/j0040062/12#investment_plan_requirements_met
+  source: bulk
+  since: '2026-12-07'
+- legal_id: tw:regulations/j0040062/12#investment_plan_system_submission_requirements_met
+  source: bulk
+  since: '2026-12-07'
+- legal_id: tw:regulations/j0040062/12#late_registration_and_paper_application_prohibited
+  source: bulk
+  since: '2026-12-07'
 - legal_id: tw:regulations/j0040062/4#cybersecurity_product_or_service
   source: bulk
   since: '2026-12-06'
