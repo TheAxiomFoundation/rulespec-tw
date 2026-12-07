@@ -1,0 +1,127 @@
+format: rulespec/v1
+module:
+  summary: 其交貨當年度或各年度合計得抵減總額以不超過交貨當年度或各年度應納營利事業所得稅額百分之五十為限。但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/11
+    source_sha256: 4ae72b4896af35783520ac5b950a9bb7f8f8a804cbaa9f2025c9759f8fe18ab7
+  proof_validation:
+    required: true
+inputs:
+- name: uses_this_regulation_investment_credit_in_year
+  entity: Business
+  dtype: Boolean
+  period: Year
+- name: uses_other_investment_credits_in_same_year
+  entity: Business
+  dtype: Boolean
+  period: Year
+- name: year_is_final_credit_year_under_other_laws
+  entity: Business
+  dtype: Boolean
+  period: Year
+- name: credit_amount_is_unrestricted_under_other_laws
+  entity: Business
+  dtype: Boolean
+  period: Year
+- name: annual_business_income_tax_payable
+  entity: Business
+  dtype: Money
+  period: Year
+- name: total_investment_credits_before_combined_use_cap
+  entity: Business
+  dtype: Money
+  period: Year
+rules:
+- name: combined_investment_credit_cap_rate
+  kind: parameter
+  dtype: Rate
+  source: tw/regulation/j0040062/11
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 申請人於同一年度合併適用本辦法之投資抵減及其他投資抵減時，其交貨當年度或各年度合計得抵減總額以不超過交貨當年度或各年度應納營利事業所得稅額百分之五十為限。但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+  versions:
+  - effective_from: '0001-01-01'
+    formula: "0.50"
+- name: combined_credit_final_year_exception_applies
+  kind: derived
+  entity: Business
+  dtype: Judgment
+  period: Year
+  source: tw/regulation/j0040062/11
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 申請人於同一年度合併適用本辦法之投資抵減及其他投資抵減時，其交貨當年度或各年度合計得抵減總額以不超過交貨當年度或各年度應納營利事業所得稅額百分之五十為限。但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'uses_this_regulation_investment_credit_in_year
+
+      and uses_other_investment_credits_in_same_year
+
+      and year_is_final_credit_year_under_other_laws
+
+      and credit_amount_is_unrestricted_under_other_laws'
+- name: combined_investment_credit_cap_applies
+  kind: derived
+  entity: Business
+  dtype: Judgment
+  period: Year
+  source: tw/regulation/j0040062/11
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 申請人於同一年度合併適用本辦法之投資抵減及其他投資抵減時，其交貨當年度或各年度合計得抵減總額以不超過交貨當年度或各年度應納營利事業所得稅額百分之五十為限。但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'uses_this_regulation_investment_credit_in_year
+
+      and uses_other_investment_credits_in_same_year
+
+      and not combined_credit_final_year_exception_applies'
+- name: investment_credits_after_combined_use_cap
+  kind: derived
+  entity: Business
+  dtype: Money
+  period: Year
+  source: tw/regulation/j0040062/11
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 申請人於同一年度合併適用本辦法之投資抵減及其他投資抵減時，其交貨當年度或各年度合計得抵減總額以不超過交貨當年度或各年度應納營利事業所得稅額百分之五十為限。但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: tw/regulation/j0040062/11
+          excerpt: 但依其他法律規定交貨當年度或各年度為最後抵減年度且抵減金額不受限制者，不在此限。
+  versions:
+  - effective_from: '0001-01-01'
+    formula: 'if combined_investment_credit_cap_applies: min(total_investment_credits_before_combined_use_cap,
+      annual_business_income_tax_payable * combined_investment_credit_cap_rate) else:
+      total_investment_credits_before_combined_use_cap'
