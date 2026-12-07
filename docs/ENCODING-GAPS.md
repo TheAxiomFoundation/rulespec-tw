@@ -69,14 +69,15 @@ The text sets a band ("範圍"), not a cap. Two readings: (a) spend above
 NT$2 billion makes the firm ineligible for the year; (b) only NT$2 billion of
 the spend counts. Practitioner summaries of the earlier NT$1 billion version
 read it as (b). **The encoded modules follow (a)**: spend above NT$2 billion
-fails the band and the credit is 0. Confirm with an adviser before M3.
+fails the band and the credit is 0. M3 found no source either way (`docs/m3-comparison.md`); still open.
 
 ### `three-percent-is-a-pool` — verified reading, differs from background note
 Statute item 2: "於支出金額百分之三限度內，自當年度起三年內抵減各年度應納營利事業所得稅額".
 Regulation Art. 9 item 2: "以支出金額百分之三自交貨當年度起三年內抵減".
 The 3 percent is one pool spread over three years, each year still under the
 30 percent cap. The pilot background note ("3% in each of three years") is not
-what the text says. Same structure as the Art. 10 R&D credit (10% vs 7%).
+what the text says. Same structure as the Art. 10 R&D credit (15% vs 10%, MOF e-Tax Q&A 2506).
+EY Taiwan's 2025-06-10 case 2 confirms the pool reading (1.2M + 1.5M + 0.3M).
 
 ### `transitional-order-cap` — verified
 Regulation Art. 9 para. 2: for items ordered up to 2024-12-31 under the

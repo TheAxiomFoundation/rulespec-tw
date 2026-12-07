@@ -1,0 +1,302 @@
+format: rulespec/v1
+module:
+  proof_validation:
+    required: true
+  source_verification:
+    corpus_citation_path: tw/statute/j0040051/10-1
+  summary: "\u81EA\u4E2D\u83EF\u6C11\u570B\u4E00\u767E\u5341\u56DB\u5E74\u4E00\u6708\
+    \u4E00\u65E5\u8D77\u81F3\u4E00\u767E\u5341\u516B\u5E74\u5341\u4E8C\u6708\u4E09\
+    \u5341\u4E00\u65E5\u6B62\uFF0C\u7B26\u5408\u689D\u4EF6\u4E4B\u516C\u53F8\u6216\
+    \u6709\u9650\u5408\u5925\u4E8B\u696D\uFF0C\u6295\u8CC7\u652F\u51FA\u65BC\u540C\
+    \u4E00\u8AB2\u7A05\u5E74\u5EA6\u5408\u8A08\u9054\u65B0\u81FA\u5E63\u4E00\u767E\
+    \u842C\u5143\u4EE5\u4E0A\u3001\u4E8C\u5341\u5104\u5143\u4EE5\u4E0B\u8005\uFF0C\
+    \u5F97\u64C7\u4E00\u4EE5\u652F\u51FA\u91D1\u984D\u767E\u5206\u4E4B\u4E94\u62B5\
+    \u6E1B\u7576\u5E74\u5EA6\u7A05\u984D\uFF0C\u6216\u4EE5\u767E\u5206\u4E4B\u4E09\
+    \u81EA\u7576\u5E74\u5EA6\u8D77\u4E09\u5E74\u5167\u62B5\u6E1B\u3002\u5404\u5E74\
+    \u5EA6\u62B5\u6E1B\u4E0D\u5F97\u8D85\u904E\u7576\u5E74\u5EA6\u61C9\u7D0D\u7A05\
+    \u984D\u767E\u5206\u4E4B\u4E09\u5341\uFF1B\u8207\u5176\u4ED6\u6295\u8CC7\u62B5\
+    \u6E1B\u5408\u8A08\u539F\u5247\u4E0A\u4E0D\u5F97\u8D85\u904E\u767E\u5206\u4E4B\
+    \u4E94\u5341\u3002\u7533\u8ACB\u9808\u6709\u7D93\u5C08\u6848\u6838\u51C6\u4E4B\
+    \u6295\u8CC7\u8A08\u756B\uFF0C\u4E14\u540C\u4E00\u8AB2\u7A05\u5E74\u5EA6\u4EE5\
+    \u4E00\u6B21\u70BA\u9650\u3002"
+rules:
+- name: minimum_qualifying_investment_spend
+  kind: parameter
+  dtype: Money
+  unit: TWD
+  source: "\u7B2C1\u9805\uFF0C\u6295\u8CC7\u652F\u51FA\u4E0B\u9650"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u65B0\u81FA\u5E63\u4E00\u767E\u842C\u5143\u4EE5\u4E0A"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '1000000'
+- name: maximum_qualifying_investment_spend
+  kind: parameter
+  dtype: Money
+  unit: TWD
+  source: "\u7B2C1\u9805\uFF0C\u6295\u8CC7\u652F\u51FA\u4E0A\u9650"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u4E8C\u5341\u5104\u5143\u4EE5\u4E0B"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '2000000000'
+- name: current_year_credit_rate
+  kind: parameter
+  dtype: Rate
+  source: "\u7B2C1\u9805\u7B2C1\u6B3E"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u652F\u51FA\u91D1\u984D\u767E\u5206\u4E4B\u4E94"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '0.05'
+- name: three_year_credit_pool_rate
+  kind: parameter
+  dtype: Rate
+  source: "\u7B2C1\u9805\u7B2C2\u6B3E"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u652F\u51FA\u91D1\u984D\u767E\u5206\u4E4B\u4E09\u9650\u5EA6\u5167\
+            \uFF0C\u81EA\u7576\u5E74\u5EA6\u8D77\u4E09\u5E74\u5167"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '0.03'
+- name: annual_credit_tax_cap_rate
+  kind: parameter
+  dtype: Rate
+  source: "\u7B2C1\u9805\uFF0C\u5404\u5E74\u5EA6\u62B5\u6E1B\u4E0A\u9650"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u7576\u5E74\u5EA6\u61C9\u7D0D\u71DF\u5229\u4E8B\u696D\u6240\u5F97\
+            \u7A05\u984D\u767E\u5206\u4E4B\u4E09\u5341"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '0.30'
+- name: combined_investment_credit_tax_cap_rate
+  kind: parameter
+  dtype: Rate
+  source: "\u7B2C2\u9805\uFF0C\u5408\u4F75\u9069\u7528\u6295\u8CC7\u62B5\u6E1B\u4E4B\
+    \u4E0A\u9650"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u7576\u5E74\u5EA6\u61C9\u7D0D\u71DF\u5229\u4E8B\u696D\u6240\u5F97\
+            \u7A05\u984D\u767E\u5206\u4E4B\u4E94\u5341"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: '0.50'
+- name: investment_tax_credit_eligible
+  kind: derived
+  entity: Business
+  dtype: Judgment
+  period: Year
+  source: "\u7B2C1\u9805\u53CA\u7B2C8\u9805\uFF0C\u6295\u8CC7\u62B5\u6E1B\u8CC7\u683C\
+    \u8207\u7533\u8ACB\u689D\u4EF6"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u516C\u53F8\u6216\u6709\u9650\u5408\u5925\u4E8B\u696D\uFF1B\u6700\
+            \u8FD1\u4E09\u5E74\u5167\u7121\u9055\u53CD\u74B0\u5883\u4FDD\u8B77\u3001\
+            \u52DE\u5DE5\u6216\u98DF\u54C1\u5B89\u5168\u885B\u751F\u76F8\u95DC\u6CD5\
+            \u5F8B\u4E14\u60C5\u7BC0\u91CD\u5927\u60C5\u4E8B"
+      - path: versions[0].formula
+        kind: effective_period
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u81EA\u4E2D\u83EF\u6C11\u570B\u4E00\u767E\u5341\u56DB\u5E74\u4E00\
+            \u6708\u4E00\u65E5\u8D77\u81F3\u4E00\u767E\u5341\u516B\u5E74\u5341\u4E8C\
+            \u6708\u4E09\u5341\u4E00\u65E5\u6B62"
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u7D93\u5404\u4E2D\u592E\u76EE\u7684\u4E8B\u696D\u4E3B\u7BA1\u6A5F\
+            \u95DC\u5C08\u6848\u6838\u51C6\uFF0C\u4E14\u65BC\u540C\u4E00\u8AB2\u7A05\
+            \u5E74\u5EA6\u4EE5\u7533\u8ACB\u4E00\u6B21\u70BA\u9650"
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u4E00\u767E\u842C\u5143\u4EE5\u4E0A\u3001\u4E8C\u5341\u5104\u5143\
+            \u4EE5\u4E0B"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: 'business_is_company_or_limited_partnership
+
+      and no_serious_environmental_labor_or_food_safety_violation_in_past_three_years
+
+      and investment_is_qualifying_and_for_own_use
+
+      and qualifying_investment_ordered_within_statutory_window
+
+      and investment_plan_approved_by_competent_authority
+
+      and only_one_application_in_originating_tax_year
+
+      and qualifying_investment_spend_in_originating_tax_year >= minimum_qualifying_investment_spend
+
+      and qualifying_investment_spend_in_originating_tax_year <= maximum_qualifying_investment_spend'
+- name: three_year_credit_pool
+  kind: derived
+  entity: Business
+  dtype: Money
+  unit: TWD
+  period: Year
+  source: "\u7B2C1\u9805\u7B2C2\u6B3E\uFF0C\u4E09\u5E74\u5167\u53EF\u62B5\u6E1B\u4E4B\
+    \u652F\u51FA\u767E\u5206\u4E4B\u4E09\u7E3D\u984D"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u65BC\u652F\u51FA\u91D1\u984D\u767E\u5206\u4E4B\u4E09\u9650\u5EA6\
+            \u5167\uFF0C\u81EA\u7576\u5E74\u5EA6\u8D77\u4E09\u5E74\u5167\u62B5\u6E1B"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: three_year_credit_pool_rate * max(0, qualifying_investment_spend_in_originating_tax_year)
+- name: credit_before_annual_caps
+  kind: derived
+  entity: Business
+  dtype: Money
+  unit: TWD
+  period: Year
+  source: "\u7B2C1\u9805\u7B2C1\u6B3E\u53CA\u7B2C2\u6B3E\uFF0C\u64C7\u5B9A\u65B9\u5F0F\
+    \u65BC\u672C\u5E74\u5EA6\u53EF\u4F7F\u7528\u4E4B\u62B5\u6E1B\u984D"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u5F97\u9078\u64C7\u4EE5\u4E0B\u5217\u65B9\u5F0F\u4E4B\u4E00\u62B5\
+            \u6E1B\uFF1B\u4E00\u7D93\u64C7\u5B9A\u4E0D\u5F97\u8B8A\u66F4"
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u62B5\u6E1B\u7576\u5E74\u5EA6\uFF1B\u81EA\u7576\u5E74\u5EA6\u8D77\
+            \u4E09\u5E74\u5167\u62B5\u6E1B"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: "if investment_tax_credit_eligible:\n  if business_elects_three_year_credit:\n\
+      \    if current_year_within_three_year_credit_period:\n      max(0, three_year_credit_pool\
+      \ - max(0, three_year_credit_pool_used_in_prior_years))\n    else: 0\n  else:\n\
+      \    if current_year_is_investment_tax_year:\n      current_year_credit_rate\
+      \ * max(0, qualifying_investment_spend_in_originating_tax_year)\n    else: 0\n\
+      else: 0"
+- name: annual_credit_tax_cap
+  kind: derived
+  entity: Business
+  dtype: Money
+  unit: TWD
+  period: Year
+  source: "\u7B2C1\u9805\uFF0C\u5404\u5E74\u5EA6\u62B5\u6E1B\u4E0D\u5F97\u903E\u7576\
+    \u5E74\u5EA6\u61C9\u7D0D\u7A05\u984D\u767E\u5206\u4E4B\u4E09\u5341"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u5404\u5E74\u5EA6\u6295\u8CC7\u62B5\u6E1B\u91D1\u984D\u4EE5\u4E0D\
+            \u8D85\u904E\u7576\u5E74\u5EA6\u61C9\u7D0D\u71DF\u5229\u4E8B\u696D\u6240\
+            \u5F97\u7A05\u984D\u767E\u5206\u4E4B\u4E09\u5341\u70BA\u9650"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: annual_credit_tax_cap_rate * max(0, profit_seeking_enterprise_income_tax_payable)
+- name: credit_room_after_combined_cap
+  kind: derived
+  entity: Business
+  dtype: Money
+  unit: TWD
+  period: Year
+  source: "\u7B2C2\u9805\uFF0C\u5408\u4F75\u62B5\u6E1B\u4E0A\u9650\u53CA\u5176\u4ED6\
+    \u6CD5\u5F8B\u4E4B\u6700\u5F8C\u62B5\u6E1B\u5E74\u5EA6\u4F8B\u5916"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u7576\u5E74\u5EA6\u5408\u8A08\u5F97\u62B5\u6E1B\u7E3D\u984D\u4EE5\
+            \u4E0D\u8D85\u904E\u7576\u5E74\u5EA6\u61C9\u7D0D\u71DF\u5229\u4E8B\u696D\
+            \u6240\u5F97\u7A05\u984D\u767E\u5206\u4E4B\u4E94\u5341\u70BA\u9650"
+      - path: versions[0].formula
+        kind: exception
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u4F9D\u5176\u4ED6\u6CD5\u5F8B\u898F\u5B9A\u7576\u5E74\u5EA6\u70BA\
+            \u6700\u5F8C\u62B5\u6E1B\u5E74\u5EA6\u4E14\u62B5\u6E1B\u91D1\u984D\u4E0D\
+            \u53D7\u9650\u5236\u8005\uFF0C\u4E0D\u5728\u6B64\u9650"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: 'if other_law_final_credit_year_with_unlimited_credit: credit_before_annual_caps
+      else: max(0, combined_investment_credit_tax_cap_rate * max(0, profit_seeking_enterprise_income_tax_payable)
+      - max(0, other_investment_credits_used_this_year))'
+- name: investment_tax_credit
+  kind: derived
+  entity: Business
+  dtype: Money
+  unit: TWD
+  period: Year
+  source: "\u7B2C1\u9805\u53CA\u7B2C2\u9805\uFF0C\u672C\u5E74\u5EA6\u51C6\u4E88\u62B5\
+    \u6E1B\u4E4B\u71DF\u5229\u4E8B\u696D\u6240\u5F97\u7A05\u984D"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u5176\u5404\u5E74\u5EA6\u6295\u8CC7\u62B5\u6E1B\u91D1\u984D\u4EE5\
+            \u4E0D\u8D85\u904E\u7576\u5E74\u5EA6\u61C9\u7D0D\u71DF\u5229\u4E8B\u696D\
+            \u6240\u5F97\u7A05\u984D\u767E\u5206\u4E4B\u4E09\u5341\u70BA\u9650"
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: tw/statute/j0040051/10-1
+          excerpt: "\u540C\u4E00\u5E74\u5EA6\u5408\u4F75\u9069\u7528\u524D\u9805\u6295\
+            \u8CC7\u62B5\u6E1B\u53CA\u5176\u4ED6\u6295\u8CC7\u62B5\u6E1B"
+  versions:
+  - effective_from: '2025-01-01'
+    formula: min(credit_before_annual_caps, annual_credit_tax_cap, credit_room_after_combined_cap)
