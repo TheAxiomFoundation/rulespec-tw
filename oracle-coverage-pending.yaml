@@ -6,8 +6,20 @@
 # an entry that is no longer unmapped must be removed.
 # Maintained by: axiom-encode oracle-coverage-pending sync.
 version: 1
-ceiling: 7
+ceiling: 11
 entries:
+- legal_id: tw:regulations/j0040062/11#combined_credit_final_year_exception_applies
+  source: bulk
+  since: '2026-12-07'
+- legal_id: tw:regulations/j0040062/11#combined_investment_credit_cap_applies
+  source: bulk
+  since: '2026-12-07'
+- legal_id: tw:regulations/j0040062/11#combined_investment_credit_cap_rate
+  source: bulk
+  since: '2026-12-07'
+- legal_id: tw:regulations/j0040062/11#investment_credits_after_combined_use_cap
+  source: bulk
+  since: '2026-12-07'
 - legal_id: tw:regulations/j0040062/12#investment_plan_requirements_met
   source: bulk
   since: '2026-12-07'
