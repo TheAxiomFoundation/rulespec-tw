@@ -1,0 +1,10 @@
+Axiom Foundation — RuleSpec corpus licensing
+
+- Encodings, companion test cases, parameter values, and provenance metadata
+  in this repository are dedicated to the public domain under the Creative
+  Commons CC0 1.0 Universal Public Domain Dedication (CC0 1.0) — see LICENSE.
+- Incidental tooling and scripts (CI harnesses, runners, conversion utilities)
+  are licensed under the Apache License 2.0 — see LICENSE-CODE.
+
+Citation requested, not required: "Axiom Foundation RuleSpec corpus,
+https://github.com/TheAxiomFoundation"
