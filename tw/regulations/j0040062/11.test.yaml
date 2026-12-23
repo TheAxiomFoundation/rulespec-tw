@@ -1,0 +1,112 @@
+- name: combined_use_final_year_but_amount_restricted
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: false
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 600
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 500
+- name: combined_use_unrestricted_final_year
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: true
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 600
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: not_holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 600
+- name: combined_use_not_final_year
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: false
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: true
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 600
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 500
+- name: other_credits_only
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: false
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: true
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 600
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: not_holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 600
+- name: this_regulation_credit_only
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: false
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: true
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 600
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: not_holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 600
+- name: combined_use_exactly_at_cap
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: false
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 500
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 500
+- name: combined_use_below_cap
+  period:
+    period_kind: tax_year
+    start: '2025-01-01'
+    end: '2025-12-31'
+  input:
+    tw:regulations/j0040062/11#input.uses_this_regulation_investment_credit_in_year: true
+    tw:regulations/j0040062/11#input.uses_other_investment_credits_in_same_year: true
+    tw:regulations/j0040062/11#input.year_is_final_credit_year_under_other_laws: true
+    tw:regulations/j0040062/11#input.credit_amount_is_unrestricted_under_other_laws: false
+    tw:regulations/j0040062/11#input.annual_business_income_tax_payable: 1000
+    tw:regulations/j0040062/11#input.total_investment_credits_before_combined_use_cap: 400
+  output:
+    tw:regulations/j0040062/11#combined_credit_final_year_exception_applies: not_holds
+    tw:regulations/j0040062/11#combined_investment_credit_cap_applies: holds
+    tw:regulations/j0040062/11#investment_credits_after_combined_use_cap: 400

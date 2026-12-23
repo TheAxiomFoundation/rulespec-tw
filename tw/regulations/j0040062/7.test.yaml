@@ -1,0 +1,84 @@
+- name: company_without_serious_recent_violations
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: true
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: false
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: false
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: holds
+- name: neither_qualifying_legal_form
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: false
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: false
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: false
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: not_holds
+- name: limited_partnership_without_serious_recent_violations
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: false
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: true
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: false
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: holds
+- name: serious_recent_environmental_violation
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: true
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: false
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: true
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: false
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: not_holds
+- name: serious_recent_labor_violation
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: true
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: false
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: true
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: false
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: not_holds
+- name: serious_recent_food_safety_violation
+  period:
+    period_kind: custom
+    name: day
+    start: '2025-11-27'
+    end: '2025-11-27'
+  input:
+    tw:regulations/j0040062/7#input.company_established_under_company_act: true
+    tw:regulations/j0040062/7#input.limited_partnership_registered_under_limited_partnership_act: false
+    tw:regulations/j0040062/7#input.serious_environmental_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_labor_law_violation_within_last_three_years: false
+    tw:regulations/j0040062/7#input.serious_food_safety_and_sanitation_law_violation_within_last_three_years: true
+  output:
+    tw:regulations/j0040062/7#investment_credit_applicant_qualifications_met: not_holds

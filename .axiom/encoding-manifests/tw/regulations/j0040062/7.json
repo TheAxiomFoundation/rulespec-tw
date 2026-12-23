@@ -1,0 +1,86 @@
+{
+  "applied_files": [
+    {
+      "path": "tw/regulations/j0040062/7.yaml",
+      "sha256": "6653f1ad9352fb912dd676ae26db7151ccc8f3e79d71e16f48a2cebe5edd250c"
+    },
+    {
+      "path": "tw/regulations/j0040062/7.test.yaml",
+      "sha256": "10a7dd6b4ea481012f6244abec75237c108616506e7479daae541b1f47ddd9cd"
+    }
+  ],
+  "axiom_encode_git": {
+    "commit": "b7f47f9541c50b064c00da944c1c633e17b65e72",
+    "dirty_tracked": false,
+    "identity_source": "trusted-runtime-attestation",
+    "root": "/opt/axiom-verification/python/runtime-attestation.json",
+    "version": "0.2.2416",
+    "version_commit": "b7f47f9541c50b064c00da944c1c633e17b65e72"
+  },
+  "axiom_encode_version": "0.2.2416",
+  "citation": "tw/regulation/j0040062/7",
+  "generated_at": "2026-12-04T15:19:30.740233+00:00",
+  "reviewed_rulespec_ref": "e24208aa5dbacfc21542d03cd636df12a4f46d98",
+  "run_id": "47360610832",
+  "schema_version": "axiom-encode/applied-rulespec/v5",
+  "signature": {
+    "algorithm": "ed25519-domain-v1",
+    "key_id": "sha256:24a78725a23b1c83cfc38bdc22f75401d8008e7a8477796b55179d1fc79c4d9a",
+    "value": "mKu/luu60xaQmPm9tVdmbDZn31x4edFEmHpZHSi1Sb+PSJAzjQlSc9G+U/+5CwLuxdQSuPHsuHGUiqYySrkbAg=="
+  },
+  "source_attestation": {
+    "component_rows": [],
+    "corpus_release": "tw-rulespec-2026-11-25",
+    "corpus_release_content_sha256": "60fcd04728dd3ff22db05d09cd7f32340597265107a216923dca8eafe86421d2",
+    "corpus_release_selector_sha256": "35dace0a224859f1a1829121f458f51a5738cfe24b6f56e2898264c9423c3cd3",
+    "corpus_source": "local",
+    "expression_date": "2025-11-27",
+    "generation_input_sha256": "491ef238cadb698b07b2592ae20e3a5f8fc7de4c9f9f262b92d837fbc51d5d84",
+    "provision_file": "data/corpus/provisions/tw/regulation/2026-11-25-tw-industrial-innovation.jsonl",
+    "provision_file_sha256": "919228a53ce6e39ab8d073ad8268e6670407ef814f4591b76d1999227f2f317f",
+    "requested_corpus_citation_path": "tw/regulation/j0040062/7",
+    "resolved_corpus_citation_path": "tw/regulation/j0040062/7",
+    "resolved_text_sha256": "491ef238cadb698b07b2592ae20e3a5f8fc7de4c9f9f262b92d837fbc51d5d84",
+    "row": {
+      "body_sha256": "491ef238cadb698b07b2592ae20e3a5f8fc7de4c9f9f262b92d837fbc51d5d84",
+      "citation_path": "tw/regulation/j0040062/7",
+      "document_class": "regulation",
+      "expression_date": "2025-11-27",
+      "jurisdiction": "tw",
+      "line_number": 8,
+      "provision_file": "data/corpus/provisions/tw/regulation/2026-11-25-tw-industrial-innovation.jsonl",
+      "provision_file_sha256": "919228a53ce6e39ab8d073ad8268e6670407ef814f4591b76d1999227f2f317f",
+      "record_id": "2d3cf998-6ab5-5cb4-be77-78d1a3974b04",
+      "source_as_of": "2026-11-25",
+      "source_path": "sources/tw/regulation/2026-11-25-tw-industrial-innovation/official-documents/tw-smart-investment-credit-regulation.html",
+      "version": "2026-11-25-tw-industrial-innovation"
+    },
+    "rulespec_root": "rulespec-tw/tw",
+    "source_as_of": "2026-11-25",
+    "source_sha256": "491ef238cadb698b07b2592ae20e3a5f8fc7de4c9f9f262b92d837fbc51d5d84"
+  },
+  "tool": "axiom-encode promote-reviewed-candidate",
+  "validation_execution": {
+    "axiom_encode": {
+      "commit": "b7f47f9541c50b064c00da944c1c633e17b65e72",
+      "identity_source": "trusted-runtime-attestation",
+      "repository": "github.com/TheAxiomFoundation/axiom-encode",
+      "version": "0.2.2416"
+    },
+    "axiom_rules_engine": {
+      "commit": "a4322e45a035ba9fd412d01bebe078aeaa46cd54",
+      "repository": "github.com/TheAxiomFoundation/axiom-rules-engine"
+    },
+    "policy_pre_apply": {
+      "pre_apply_content_sha256": "9e8c02a5ea97473cd6c44f6e91b68c2a879569d9b323a4480f9818e4131038e1",
+      "pre_apply_file_count": 5,
+      "rulespec_root": "rulespec-tw/tw",
+      "toolchain_contract_sha256": "44b5efb27230a1347fa53954bd72a519973b643c4014dc65a7ff45725f47153e",
+      "validation_waiver_set_sha256": "b0aeef70c012c1dc14074449bc99529191d5a0784b77be033271a913f1a3c781"
+    },
+    "rulespec_dependencies": [],
+    "rulespec_scope": "full_checkout",
+    "schema": "axiom-encode/apply-validation-execution/v2"
+  },
+  "validation_waiver_set_sha256": "b0aeef70c012c1dc14074449bc99529191d5a0784b77be033271a913f1a3c781"
+}

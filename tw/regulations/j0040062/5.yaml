@@ -1,0 +1,123 @@
+format: rulespec/v1
+module:
+  summary: |-
+    本辦法所稱人工智慧產品或服務，指運用下列技術元素之一，仿人類智慧進行認知、學習及推論，能大規模利用各類數據類型，形成產業所需之辨識、分類或生成等各式應用，優化企業營運或生產製造效能之硬體、軟體、技術或技術服務：
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/5
+    source_sha256: ec30636923f5df9f317e163d3c66b20c413d77d3c34d76aa1518cbf6e4db4957
+  proof_validation:
+    required: true
+inputs:
+  - name: is_hardware_software_technology_or_technical_service
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: mimics_human_intelligence_in_cognition_learning_and_reasoning
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: can_use_varied_data_types_at_large_scale
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: forms_industry_applications_for_recognition_classification_or_generation
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: optimizes_business_operations_or_manufacturing_performance
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: uses_unsupervised_or_reinforcement_learning_algorithm
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: uses_cnn_dnn_or_rnn_algorithm
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: uses_language_model_trained_on_large_data_with_deep_learning
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: language_model_parameter_count
+    entity: AiProductOrService
+    dtype: Count
+    period: Month
+  - name: language_model_can_process_user_specific_tasks
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+  - name: uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+    entity: AiProductOrService
+    dtype: Boolean
+    period: Month
+rules:
+  - name: large_language_model_minimum_parameters
+    kind: parameter
+    dtype: Count
+    source: tw/regulation/j0040062/5(3)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 三、大型語言模型（Large Language Model, LLM）：指使用大量數據、十億（1B）以上參數，運用深度學習演算法訓練所建立之數據模型，可處理使用者特定任務。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          1000000000
+  - name: artificial_intelligence_product_or_service
+    kind: derived
+    entity: AiProductOrService
+    dtype: Judgment
+    period: Month
+    source: tw/regulation/j0040062/5, tw/regulation/j0040062/5(1), tw/regulation/j0040062/5(2), tw/regulation/j0040062/5(3), tw/regulation/j0040062/5(4)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 本辦法所稱人工智慧產品或服務，指運用下列技術元素之一，仿人類智慧進行認知、學習及推論，能大規模利用各類數據類型，形成產業所需之辨識、分類或生成等各式應用，優化企業營運或生產製造效能之硬體、軟體、技術或技術服務：
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 一、機器學習演算法：指屬於非監督式學習或增強式學習分類之演算法。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 二、深度學習演算法：指屬於卷積神經網路（Convolutional Neural Network, CNN）、深度神經網路（Deep Neural Network, DNN）或循環神經網路（Recurrent Neural Network, RNN）分類之演算法。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 三、大型語言模型（Large Language Model, LLM）：指使用大量數據、十億（1B）以上參數，運用深度學習演算法訓練所建立之數據模型，可處理使用者特定任務。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/5
+              excerpt: 四、自然語言處理：指讓電腦系統能夠解譯、理解、處理與生成人類語言之技術。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          is_hardware_software_technology_or_technical_service
+          and mimics_human_intelligence_in_cognition_learning_and_reasoning
+          and can_use_varied_data_types_at_large_scale
+          and forms_industry_applications_for_recognition_classification_or_generation
+          and optimizes_business_operations_or_manufacturing_performance
+          and (
+            uses_unsupervised_or_reinforcement_learning_algorithm
+            or uses_cnn_dnn_or_rnn_algorithm
+            or (
+              uses_language_model_trained_on_large_data_with_deep_learning
+              and language_model_parameter_count >= large_language_model_minimum_parameters
+              and language_model_can_process_user_specific_tasks
+            )
+            or uses_technology_enabling_computers_to_interpret_understand_process_and_generate_human_language
+          )

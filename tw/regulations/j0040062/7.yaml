@@ -1,0 +1,64 @@
+format: rulespec/v1
+module:
+  summary: |-
+    公司或有限合夥事業（以下簡稱申請人）依本辦法規定申請適用投資抵減，應符合下列資格條件：
+    一、依公司法設立之公司或依有限合夥法登記之有限合夥事業。
+    二、最近三年內無違反環境保護、勞工或食品安全衛生相關法律且情節重大。
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/7
+    source_sha256: 491ef238cadb698b07b2592ae20e3a5f8fc7de4c9f9f262b92d837fbc51d5d84
+  proof_validation:
+    required: true
+inputs:
+  - name: company_established_under_company_act
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: limited_partnership_registered_under_limited_partnership_act
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: serious_environmental_law_violation_within_last_three_years
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: serious_labor_law_violation_within_last_three_years
+    entity: Business
+    dtype: Boolean
+    period: Day
+  - name: serious_food_safety_and_sanitation_law_violation_within_last_three_years
+    entity: Business
+    dtype: Boolean
+    period: Day
+rules:
+  - name: investment_credit_applicant_qualifications_met
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Day
+    source: tw/regulation/j0040062/7, tw/regulation/j0040062/7(1), tw/regulation/j0040062/7(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/7
+              excerpt: 公司或有限合夥事業（以下簡稱申請人）依本辦法規定申請適用投資抵減，應符合下列資格條件：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/7
+              excerpt: 一、依公司法設立之公司或依有限合夥法登記之有限合夥事業。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/7
+              excerpt: 二、最近三年內無違反環境保護、勞工或食品安全衛生相關法律且情節重大。
+    versions:
+      - effective_from: '0001-01-01'
+        formula: |-
+          (company_established_under_company_act or limited_partnership_registered_under_limited_partnership_act)
+          and not serious_environmental_law_violation_within_last_three_years
+          and not serious_labor_law_violation_within_last_three_years
+          and not serious_food_safety_and_sanitation_law_violation_within_last_three_years
