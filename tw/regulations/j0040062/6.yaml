@@ -1,0 +1,577 @@
+format: rulespec/v1
+module:
+  summary: |-
+    本辦法所稱節能減碳，指運用下列低碳技術元素之設備或系統，以提升能源使用效率、減少能源或資源耗用，進而降低溫室氣體排放：
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/6
+    source_sha256: 58c8ce087e1daeaf0d121916679ee10fe0e488b409056b9c552b04cfcf9f5623
+  proof_validation:
+    required: true
+inputs:
+  - name: improves_energy_efficiency
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: reduces_energy_consumption
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: reduces_resource_consumption
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: thereby_reduces_greenhouse_gas_emissions
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: motor_within_cns_14400
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: motor_ie_efficiency_class
+    entity: EquipmentOrSystem
+    dtype: Integer
+    period: Month
+  - name: has_air_compressor
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_pressure_stabilizing_air_tank
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_precision_filter
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_refrigerated_dryer
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_adsorption_dryer
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_air_storage_tank
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: compressor_within_energy_efficiency_regulation
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: compressor_meets_announced_first_efficiency_grade
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_chiller
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_heat_pump
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_freezer
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_water_side_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_air_side_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_piping
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_vapor_compression_chiller
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_ductless_air_conditioner
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: chiller_or_ductless_unit_within_energy_efficiency_regulation
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: chiller_or_ductless_unit_meets_announced_first_efficiency_grade
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: heat_pump_is_air_source_water_heater
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: heat_pump_cop_meets_announced_energy_label_standard
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: freezer_within_cns_2062
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: freezer_energy_factor_meets_announced_energy_label_standard
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: is_fan
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: fan_within_energy_efficiency_regulation
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: fan_exceeds_announced_minimum_energy_performance
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: is_rotodynamic_water_pump
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: water_pump_within_energy_efficiency_regulation
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: water_pump_exceeds_announced_minimum_energy_performance
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_boiler_combustion_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: combustion_equipment_suitable_for_natural_gas
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: combustion_equipment_suitable_for_hydrogen
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: combustion_equipment_suitable_for_biomass_fuel
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: combustion_equipment_suitable_for_other_low_carbon_fuel
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_water_tube_boiler_body
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_fire_tube_boiler_body
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: boiler_body_efficiency_exceeds_authority_meps
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_preheater
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_heat_recovery_auxiliary
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_electricity_generating_auxiliary
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: has_other_efficiency_improving_auxiliary
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_software
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_hardware
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: manages_energy
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: manages_carbon
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_monitoring
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_control
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_optimization
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_sensing
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_transmission
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_storage
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: management_computation
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: purchased_process_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: compared_with_original_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: compared_with_marketed_same_type_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: compared_with_preinstallation_system
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: process_energy_efficiency_improvement
+    entity: EquipmentOrSystem
+    dtype: Rate
+    period: Month
+  - name: can_destroy_or_remove_fluorinated_greenhouse_gas
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: fluorinated_gas_removal_rate
+    entity: EquipmentOrSystem
+    dtype: Rate
+    period: Month
+  - name: can_destroy_or_remove_nitrous_oxide
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: nitrous_oxide_removal_rate
+    entity: EquipmentOrSystem
+    dtype: Rate
+    period: Month
+  - name: added_waste_heat_recovery_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: added_waste_cold_recovery_equipment
+    entity: EquipmentOrSystem
+    dtype: Boolean
+    period: Month
+  - name: recovery_scope_energy_saving_rate
+    entity: EquipmentOrSystem
+    dtype: Rate
+    period: Month
+rules:
+  - name: motor_minimum_ie_class
+    kind: parameter
+    dtype: Integer
+    source: tw/regulation/j0040062/6(1)(1)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: parameter
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （一）高效能電動機：屬中華民國國家標準（CNS）14400（低壓三相鼠籠型感應電動機）規定之電動機，應符合IE4能源效率基準以上。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          4
+  - name: process_minimum_efficiency_improvement
+    kind: parameter
+    dtype: Rate
+    source: tw/regulation/j0040062/6(2)(1)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: parameter
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （一）高效能製程設備：設備購置後與原設備或市售同類型設備比較，或與安裝前系統比較，可提升能源使用效率達百分之十。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          0.10
+  - name: fluorinated_gas_minimum_removal_rate
+    kind: parameter
+    dtype: Rate
+    source: tw/regulation/j0040062/6(2)(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: parameter
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 1.可破壞或去除含氟溫室氣體之設備：去除率達百分之九十五。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          0.95
+  - name: nitrous_oxide_minimum_removal_rate
+    kind: parameter
+    dtype: Rate
+    source: tw/regulation/j0040062/6(2)(2)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: parameter
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 2.可破壞或去除氧化亞氮溫室氣體之設備：去除率達百分之六十。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          0.60
+  - name: recovery_minimum_energy_saving_rate
+    kind: parameter
+    dtype: Rate
+    source: tw/regulation/j0040062/6(2)(3)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: parameter
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （三）廢熱與廢冷回收設備：增設廢熱與廢冷回收設備，其導入改善範疇之前後能源使用量節省應達百分之五。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          0.05
+  - name: energy_saving_and_carbon_reduction
+    kind: derived
+    entity: EquipmentOrSystem
+    dtype: Judgment
+    period: Month
+    source: tw/regulation/j0040062/6, tw/regulation/j0040062/6(1), tw/regulation/j0040062/6(1)(1), tw/regulation/j0040062/6(1)(2), tw/regulation/j0040062/6(1)(3), tw/regulation/j0040062/6(1)(4), tw/regulation/j0040062/6(1)(5), tw/regulation/j0040062/6(1)(6), tw/regulation/j0040062/6(1)(7), tw/regulation/j0040062/6(2), tw/regulation/j0040062/6(2)(1), tw/regulation/j0040062/6(2)(2), tw/regulation/j0040062/6(2)(3)
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 本辦法所稱節能減碳，指運用下列低碳技術元素之設備或系統，以提升能源使用效率、減少能源或資源耗用，進而降低溫室氣體排放：
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 一、公用節能：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （一）高效能電動機：屬中華民國國家標準（CNS）14400（低壓三相鼠籠型感應電動機）規定之電動機，應符合IE4能源效率基準以上。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （二）高效能空氣壓縮系統：包含空氣壓縮機、穩壓空氣桶、精密過濾器、冷凍式或吸附式乾燥機及儲氣桶等設備，其中空氣壓縮機屬中央主管機關能源效率納管範疇，應符合公告之能源效率分級基準表中一級效率等級。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （三）高效能冷凍空調系統〔包含冰水機組、熱泵、冷凍櫃（箱）、水測、空氣測及管線等相關設備〕：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 1.蒸氣壓縮式冰水機組、無風管空氣調節機：屬中央主管機關能源效率納管範疇者，應符合公告之能源效率分級基準表中一級效率等級。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 2.高效能熱泵機組：屬空氣源式熱泵熱水器者，性能係數應符合中央主管機關公告之節能標章能源效率基準。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 3.高效能冷凍櫃（箱）：屬中華民國國家標準（CNS）2062電冰箱及冷凍箱規定之冷凍箱者，能源因數應符合中央主管機關公告之節能標章能源效率基準。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （四）高效能風機：屬中央主管機關能源效率納管範疇者，應高於公告之最低容許耗用能源基準。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （五）高效能迴轉動力水泵：屬中央主管機關能源效率納管範疇者，應高於公告之最低容許耗用能源基準。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （六）高效能鍋爐系統（包含燃燒設備、鍋爐本體及附屬設備等）：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 1.燃燒設備：應適用天然氣、氫、生質燃料或其他低碳燃料。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 2.鍋爐本體：屬水管式或煙管式鍋爐者，其能源效率高於中央主管機關規定之容許耗用能源標準（MEPS）。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 3.附屬設備：包含預熱器、熱回收或產生電能設備等有助於提升能源效率之設備。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （七）能源／碳管理系統：用於監視、控制及優化能源或碳管理之感測、傳輸、儲存、運算之相關軟體、硬體設備。
+          - path: versions[0].formula
+            kind: definition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 二、製程改善：
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （一）高效能製程設備：設備購置後與原設備或市售同類型設備比較，或與安裝前系統比較，可提升能源使用效率達百分之十。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 1.可破壞或去除含氟溫室氣體之設備：去除率達百分之九十五。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: 2.可破壞或去除氧化亞氮溫室氣體之設備：去除率達百分之六十。
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/6
+              excerpt: （三）廢熱與廢冷回收設備：增設廢熱與廢冷回收設備，其導入改善範疇之前後能源使用量節省應達百分之五。
+    versions:
+      - effective_from: '2025-11-27'
+        formula: |-
+          improves_energy_efficiency
+          and (reduces_energy_consumption or reduces_resource_consumption)
+          and thereby_reduces_greenhouse_gas_emissions
+          and (
+            (motor_within_cns_14400 and motor_ie_efficiency_class >= motor_minimum_ie_class)
+            or (
+              has_air_compressor
+              and has_pressure_stabilizing_air_tank
+              and has_precision_filter
+              and (has_refrigerated_dryer or has_adsorption_dryer)
+              and has_air_storage_tank
+              and compressor_within_energy_efficiency_regulation
+              and compressor_meets_announced_first_efficiency_grade
+            )
+            or (
+              has_water_side_equipment
+              and has_air_side_equipment
+              and has_piping
+              and (
+                (
+                  (has_chiller and has_vapor_compression_chiller or has_ductless_air_conditioner)
+                  and chiller_or_ductless_unit_within_energy_efficiency_regulation
+                  and chiller_or_ductless_unit_meets_announced_first_efficiency_grade
+                )
+                or (
+                  has_heat_pump
+                  and heat_pump_is_air_source_water_heater
+                  and heat_pump_cop_meets_announced_energy_label_standard
+                )
+                or (
+                  has_freezer
+                  and freezer_within_cns_2062
+                  and freezer_energy_factor_meets_announced_energy_label_standard
+                )
+              )
+            )
+            or (
+              is_fan
+              and fan_within_energy_efficiency_regulation
+              and fan_exceeds_announced_minimum_energy_performance
+            )
+            or (
+              is_rotodynamic_water_pump
+              and water_pump_within_energy_efficiency_regulation
+              and water_pump_exceeds_announced_minimum_energy_performance
+            )
+            or (
+              has_boiler_combustion_equipment
+              and (
+                combustion_equipment_suitable_for_natural_gas
+                or combustion_equipment_suitable_for_hydrogen
+                or combustion_equipment_suitable_for_biomass_fuel
+                or combustion_equipment_suitable_for_other_low_carbon_fuel
+              )
+              and (has_water_tube_boiler_body or has_fire_tube_boiler_body)
+              and boiler_body_efficiency_exceeds_authority_meps
+              and (
+                has_preheater
+                or has_heat_recovery_auxiliary
+                or has_electricity_generating_auxiliary
+                or has_other_efficiency_improving_auxiliary
+              )
+            )
+            or (
+              (management_software or management_hardware)
+              and (manages_energy or manages_carbon)
+              and management_monitoring
+              and management_control
+              and management_optimization
+              and (
+                management_sensing
+                or management_transmission
+                or management_storage
+                or management_computation
+              )
+            )
+            or (
+              purchased_process_equipment
+              and (
+                compared_with_original_equipment
+                or compared_with_marketed_same_type_equipment
+                or compared_with_preinstallation_system
+              )
+              and process_energy_efficiency_improvement >= process_minimum_efficiency_improvement
+            )
+            or (
+              can_destroy_or_remove_fluorinated_greenhouse_gas
+              and fluorinated_gas_removal_rate >= fluorinated_gas_minimum_removal_rate
+            )
+            or (
+              can_destroy_or_remove_nitrous_oxide
+              and nitrous_oxide_removal_rate >= nitrous_oxide_minimum_removal_rate
+            )
+            or (
+              (added_waste_heat_recovery_equipment or added_waste_cold_recovery_equipment)
+              and recovery_scope_energy_saving_rate >= recovery_minimum_energy_saving_rate
+            )
+          )
