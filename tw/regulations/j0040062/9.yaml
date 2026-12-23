@@ -1,0 +1,122 @@
+format: rulespec/v1
+module:
+  proof_validation:
+    required: true
+  source_verification:
+    corpus_citation_path: tw/regulation/j0040062/9
+  summary: |-
+    交貨當年度支出總金額合計應符合新臺幣一百萬元以上、二十億元以下之範圍；其中屬於前條第二項規定情形者，以新臺幣十億元為限。
+    支出總金額，應減除政府補助款。
+rules:
+  - name: minimum_delivery_year_spend
+    kind: parameter
+    dtype: Money
+    unit: TWD
+    source: 本辦法第九條第二項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 新臺幣一百萬元以上
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          1000000
+
+  - name: maximum_delivery_year_spend
+    kind: parameter
+    dtype: Money
+    unit: TWD
+    source: 本辦法第九條第二項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 二十億元以下
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          2000000000
+
+  - name: transitional_order_spend_limit
+    kind: parameter
+    dtype: Money
+    unit: TWD
+    source: 本辦法第九條第二項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: amount
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 其中屬於前條第二項規定情形者，以新臺幣十億元為限
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          1000000000
+
+  - name: delivery_year_qualifying_spend
+    kind: derived
+    entity: Business
+    dtype: Money
+    period: Year
+    unit: TWD
+    source: 本辦法第九條第四項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: formula
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 支出總金額，應減除政府補助款
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          max(0, delivery_year_gross_qualifying_spend - delivery_year_government_subsidies)
+
+  - name: delivery_year_spend_within_band
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Year
+    source: 本辦法第九條第二項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 支出總金額合計應符合新臺幣一百萬元以上、二十億元以下之範圍
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          delivery_year_qualifying_spend >= minimum_delivery_year_spend
+          and delivery_year_qualifying_spend <= maximum_delivery_year_spend
+
+  - name: delivery_year_transitional_order_spend_within_limit
+    kind: derived
+    entity: Business
+    dtype: Judgment
+    period: Year
+    source: 本辦法第九條第二項
+    metadata:
+      proof:
+        atoms:
+          - path: versions[0].formula
+            kind: condition
+            source:
+              corpus_citation_path: tw/regulation/j0040062/9
+              excerpt: 其中屬於前條第二項規定情形者，以新臺幣十億元為限
+    versions:
+      - effective_from: '2025-01-01'
+        formula: |-
+          max(0, delivery_year_spend_under_previous_article_paragraph_2) <= transitional_order_spend_limit
